@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/style.css?v=37">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -43,6 +43,9 @@
         <ul class="product__specs pp__specs" data-p-specs>
           <li>моторы DC</li><li>35–40 чел/мин</li><li>6 датчиков</li>
         </ul>
+        <!-- Описание справа от фото (просьба клиента 30.11, по образцу kss.uz, но текстом): у Hikvision — пункты со страницы модели на hikvision.com. Заполняет product.js. -->
+        <ul class="pp__feats" data-p-feats hidden></ul>
+        <a class="link pp__more" href="#desc" data-tab-open data-p-more hidden>Всё описание<i data-icon="chevron-down"></i></a>
 
         <div class="pp__buy">
           <p class="pp__price" data-p-price>86 400 000 сум</p>
@@ -86,6 +89,8 @@
       </div>
       <div class="ptabs__panel" role="tabpanel" id="desc" aria-labelledby="tab-desc" tabindex="0" data-p-desc>
         <h2 class="ptabs__title">Описание</h2>
+        <p class="pp-desc pp-desc--lead" data-p-lead hidden></p>
+        <ul class="pp__feats pp__feats--tab" data-p-featsall hidden></ul>
         <p class="pp-desc" data-p-text>Распашной турникет серии ELT 811 рассчитан на интенсивный поток людей. Монтаж и настройку делает технический отдел DIGITECH.</p>
         <!-- Описание в PDF (просьба клиента). В WordPress кнопка появляется, когда менеджер загрузил файл в карточку товара. -->
         <div class="pp-pdf">
@@ -198,6 +203,7 @@
   </div>
 </main>
 
+<template id="tpl-feat"><li><i data-icon="check"></i><span></span></li></template>
 <template id="tpl-card">
   <li class="product product--full">
     <img width="800" height="600" alt="" loading="lazy">
@@ -217,11 +223,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/products-data.js?v=2" defer></script>
-<script src="js/products-hik.js?v=1" defer></script>
-<script src="js/products-hik-detail.js?v=1" defer></script>
-<script src="js/product.js?v=8" defer></script>
+<script src="js/products-hik.js?v=2" defer></script>
+<script src="js/products-hik-detail.js?v=3" defer></script>
+<script src="js/product.js?v=11" defer></script>
 <script src="js/cart.js?v=1" defer></script>
 <script src="js/checkout.js?v=5" defer></script>
-<script src="js/site.js?v=19" defer></script>
+<script src="js/site.js?v=20" defer></script>
 </body>
 </html>

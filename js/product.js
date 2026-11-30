@@ -60,6 +60,25 @@
   const specs = $('[data-p-specs]');
   specs.replaceChildren(...p.specs.map((s) => Object.assign(document.createElement('li'), { textContent: s })));
   specs.hidden = !p.specs.length;
+  // Описание пунктами справа от фото (у Hikvision — с hikvision.com, переведено без добавлений).
+  // Справа — первые SHORT пунктов, во вкладке «Описание» — вводная фраза (lead) и все пункты; ссылка «Всё описание», если пунктов больше SHORT.
+  const SHORT = 6;
+  const featList = p.feats || [];
+  if (featList.length) {
+    const tplFeat = $('#tpl-feat');
+    const featItem = (t) => {
+      const li = tplFeat.content.firstElementChild.cloneNode(true);
+      $('span', li).textContent = t;
+      return li;
+    };
+    const feats = $('[data-p-feats]');
+    feats.replaceChildren(...featList.slice(0, SHORT).map(featItem));
+    feats.hidden = false;
+    const featsAll = $('[data-p-featsall]');
+    featsAll.replaceChildren(...featList.map(featItem));
+    featsAll.hidden = false;
+    $('[data-p-more]').hidden = featList.length <= SHORT;
+  }
 
   // ---- Галерея: до 5 фото, миниатюры только если фото больше одного
   const main = $('[data-p-main]');
@@ -138,34 +157,50 @@
   syncQty();
 
   // ---- Характеристики и описание
+  // spec: [[группа, [[параметр, значение], …]], …] — полная таблица производителя (Hikvision); иначе table без групп
   const table = $('[data-p-table]');
   const tbody = $('tbody', table);
-  tbody.replaceChildren(...p.table.map(([k, v]) => {
+  const groups = p.spec || (p.table.length ? [['', p.table]] : []);
+  const specRow = ([k, v]) => {
     const tr = document.createElement('tr');
     const th = Object.assign(document.createElement('th'), { scope: 'row', textContent: k });
     tr.append(th, Object.assign(document.createElement('td'), { textContent: v }));
     return tr;
-  }));
-  table.hidden = !p.table.length;
+  };
+  const groupRow = (g) => {
+    const tr = document.createElement('tr');
+    tr.className = 'spec-group';
+    tr.append(Object.assign(document.createElement('th'), { scope: 'colgroup', colSpan: 2, textContent: g }));
+    return tr;
+  };
+  tbody.replaceChildren(...groups.flatMap(([g, rows]) => [...(g ? [groupRow(g)] : []), ...rows.map(specRow)]));
+  table.hidden = !groups.length;
   const noTable = $('[data-p-notable]');
-  noTable.hidden = !!p.table.length;
+  noTable.hidden = !!groups.length;
   $('[data-p-specask]').dataset.topic = `Характеристики: ${full(p)}`;
   // вкладка «Описание» есть всегда: в ней ещё кнопка «Скачать описание (PDF)» (в макете — образец)
   $('[data-p-text]').textContent = p.text;
   $('[data-p-text]').hidden = !p.text;
+  const lead = $('[data-p-lead]');
+  lead.textContent = p.lead || '';
+  lead.hidden = !p.lead;
   // pdf: [адрес, размер] — настоящий файл производителя; без него кнопка остаётся образцом
   const pdfBtn = $('[data-mock-pdf]');
   if (p.pdf) {
     pdfBtn.href = p.pdf[0];
-    pdfBtn.setAttribute('download', '');
+    // PDF производителя лежит на его сайте: открываем в новой вкладке (download для чужого домена не работает)
+    if (/^https?:/.test(p.pdf[0])) { pdfBtn.target = '_blank'; pdfBtn.rel = 'noopener'; } else pdfBtn.setAttribute('download', '');
     pdfBtn.removeAttribute('data-mock-pdf');
     pdfBtn.lastChild.textContent = `Скачать описание (PDF, ${p.pdf[1]})`;
     if (pdfBtn.nextElementSibling) pdfBtn.nextElementSibling.remove();
+  } else if (featList.length) {
+    // описание с сайта производителя есть, а datasheet нет — макетная кнопка-образец здесь не нужна
+    pdfBtn.closest('.pp-pdf').hidden = true;
   } else {
     pdfBtn.addEventListener('click', (e) => e.preventDefault());
   }
-  // Нет ни текста, ни PDF (товары из прайса Hikvision) — вкладки «Описание» нет, первой открываются характеристики
-  if (!p.text && !p.pdf) $$('[data-p-desc]').forEach((el) => { el.hidden = true; });
+  // Нет ни текста, ни PDF, ни пунктов описания — вкладки «Описание» нет, первой открываются характеристики
+  if (!p.text && !p.pdf && !featList.length) $$('[data-p-desc]').forEach((el) => { el.hidden = true; });
 
   // ---- Карточки: сопутствующие — из родственных разделов (камере — сеть и ИБП), похожие — из того же раздела; по 4.
   // Родственные разделы как на текущем сайте (categoryAffinity). В WordPress сопутствующие можно задать вручную у товара.

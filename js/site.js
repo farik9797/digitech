@@ -142,6 +142,14 @@
     const fromHash = all.find((t) => `#${t.getAttribute('aria-controls')}` === location.hash);
     select(fromHash || all[0]);
     if (fromHash) document.getElementById(fromHash.getAttribute('aria-controls')).scrollIntoView({ block: 'start' });
+    // ссылка на вкладку со страницы («Всё описание» справа от фото): открыть её и прокрутить к ней
+    $$('a[data-tab-open]').forEach((a) => a.addEventListener('click', (e) => {
+      const tab = all.find((t) => '#' + t.getAttribute('aria-controls') === a.getAttribute('href'));
+      if (!tab) return;
+      e.preventDefault();
+      select(tab);
+      tab.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
   });
 
   // ---- Форма отзыва (вкладка «Отзывы»). В WordPress уходит обычной отправкой в wp-comments-post.php

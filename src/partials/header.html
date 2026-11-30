@@ -8,7 +8,10 @@
     </ul>
     <ul class="topbar__right">
       <li><i data-icon="clock"></i>Пн–Пт: 09:00–18:00</li>
-      <li><a href="tel:+998901887880"><i data-icon="phone"></i>+998 90 188 78 80</a></li>
+      <!-- на компьютере оба номера в шапке ниже, здесь — обратный звонок; на телефоне шапка без номеров, они здесь -->
+      <li class="topbar__call"><a href="#consult" data-open-dialog="dlg-consult" data-topic="Обратный звонок"><i data-icon="phone-call"></i>Обратный звонок</a></li>
+      <li class="topbar__tel"><a href="tel:+998901887880" title="Коммерческий отдел"><i data-icon="phone"></i><span class="visually-hidden">Коммерческий отдел: </span>+998 90 188 78 80</a></li>
+      <li class="topbar__tel"><a href="tel:+998935067237" title="Технический отдел"><i data-icon="wrench"></i><span class="visually-hidden">Технический отдел: </span>+998 93 506 72 37</a></li>
     </ul>
   </div>
 </aside>
@@ -62,10 +65,11 @@
       <input id="q" name="q" type="search" placeholder="Поиск по модели или названию" autocomplete="off">
       <button type="submit" aria-label="Найти"><i data-icon="search"></i></button>
     </form>
-    <div class="header__phone">
-      <i data-icon="phone"></i>
-      <div><a href="tel:+998901887880">+998 90 188 78 80</a><a class="link" href="#consult" data-open-dialog="dlg-consult" data-topic="Обратный звонок">Обратный звонок</a></div>
-    </div>
+    <!-- два отдела сразу (просьба клиента 30.11): коммерческий и технический -->
+    <ul class="header__phones">
+      <li><i data-icon="phone"></i><div><small>Коммерческий отдел</small><a href="tel:+998901887880">+998 90 188 78 80</a></div></li>
+      <li><i data-icon="wrench"></i><div><small>Технический отдел</small><a href="tel:+998935067237">+998 93 506 72 37</a></div></li>
+    </ul>
     <!-- значок корзины здесь виден только на телефоне: на компьютере корзина в конце строки меню (просьба клиента) -->
     <a class="header__cart" href="cart.html" data-cart-open><i data-icon="shopping-cart"></i><span class="visually-hidden">Корзина, товаров:</span><span class="badge" data-cart-count>0</span></a>
     <button class="round header__menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню" data-menu><i data-icon="menu"></i></button>
