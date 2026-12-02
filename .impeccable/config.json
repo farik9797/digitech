@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/product.html"
+        ],
+        "createdAt": "2026-12-02T06:48:37.536Z",
+        "reason": "Claude: строка 208 — <img> внутри <template id=\"tpl-card\">, src ставит product.js или убирает img и показывает заглушку «Фото уточняется»"
+      }
+    ]
+  }
+}
